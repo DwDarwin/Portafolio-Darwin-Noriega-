@@ -64,48 +64,6 @@ public int generarPeriodo(YearMonth periodo) {
 
     const colaboracionesData = [
         {
-            titulo: 'Gestión de nómina — KontAgro 2.0',
-            rol: 'Desarrollo Backend · Sistema de gestión agrícola',
-            tipo: 'backend',
-            periodo: '2026',
-            descripcion: 'Implementación de funcionalidades para la persistencia de datos de nómina y reportes en el sistema web para la gestión agrícola.',
-            logros: [
-                'Persistencia de novedades y datos de nómina',
-                'Reportes operativos del sistema agrícola',
-                'Modelo relacional sobre PostgreSQL'
-            ],
-            contexto: 'Servicios REST y persistencia relacional para el módulo de nómina.',
-            tecnologias: ['Git', 'Java', 'Spring Boot', 'PostgreSQL', 'MVC'],
-            repoUrl: null,
-            repoPrivado: true,
-            demoUrl: null,
-            origenCodigo: 'ilustrativo',
-            codigo: [
-                {
-                    archivo: 'NominaService.java',
-                    lenguaje: 'java',
-                    lenguajeLabel: 'Java',
-                    codigo: `@Transactional
-public Nomina registrarNomina(NominaRequest request) {
-    Empleado empleado = request.empleado();
-
-    BigDecimal devengado = empleado.getSalarioBase()
-            .add(request.horasExtra())
-            .add(request.auxilioTransporte());
-    BigDecimal deducciones = calcularDeducciones(devengado);
-
-    Nomina nomina = new Nomina(
-            empleado,
-            request.periodo(),
-            devengado,
-            deducciones
-    );
-    return nominaRepository.save(nomina);
-}`
-                }
-            ]
-        },
-        {
             titulo: 'Ecommerce — Raíces del Valle',
             rol: 'Frontend + Backend · Catálogo y seguridad JWT',
             tipo: 'fullstack',
@@ -163,6 +121,48 @@ public Nomina registrarNomina(NominaRequest request) {
                     ]
                 }
             ]
+        },
+        {
+            titulo: 'Gestión de nómina — KontAgro 2.0',
+            rol: 'Desarrollo Backend · Sistema de gestión agrícola',
+            tipo: 'backend',
+            periodo: '2026',
+            descripcion: 'Implementación de funcionalidades para la persistencia de datos de nómina y reportes en el sistema web para la gestión agrícola.',
+            logros: [
+                'Persistencia de novedades y datos de nómina',
+                'Reportes operativos del sistema agrícola',
+                'Modelo relacional sobre PostgreSQL'
+            ],
+            contexto: 'Servicios REST y persistencia relacional para el módulo de nómina.',
+            tecnologias: ['Git', 'Java', 'Spring Boot', 'PostgreSQL', 'MVC'],
+            repoUrl: null,
+            repoPrivado: true,
+            demoUrl: null,
+            origenCodigo: 'ilustrativo',
+            codigo: [
+                {
+                    archivo: 'NominaService.java',
+                    lenguaje: 'java',
+                    lenguajeLabel: 'Java',
+                    codigo: `@Transactional
+public Nomina registrarNomina(NominaRequest request) {
+    Empleado empleado = request.empleado();
+
+    BigDecimal devengado = empleado.getSalarioBase()
+            .add(request.horasExtra())
+            .add(request.auxilioTransporte());
+    BigDecimal deducciones = calcularDeducciones(devengado);
+
+    Nomina nomina = new Nomina(
+            empleado,
+            request.periodo(),
+            devengado,
+            deducciones
+    );
+    return nominaRepository.save(nomina);
+}`
+                }
+            ]
         }
     ];
 
@@ -186,7 +186,7 @@ public Nomina registrarNomina(NominaRequest request) {
         {
             periodo: '2023 - 2024',
             cargo: 'Analista de proyecto.',
-            descripcion: '● Lideré el levantamiento técnico de los proyectos de telecomunicaciones, logrando un 100% de aceptabilidad y confianza en los resultados.● Elaboré informes de seguimiento y ejecución para soportes administrativos y facturación.●	Coordiné las liquidaciones de proyectos para la facturación de OC.'
+            descripcion: '● Lideré el levantamiento técnico de los proyectos de telecomunicaciones, logrando un 100% de aceptabilidad en los resultados.● Elaboré informes de seguimiento.●	Coordiné las liquidaciones de proyectos para la facturación de OC.'
 
         }
     ];
@@ -461,13 +461,31 @@ public Nomina registrarNomina(NominaRequest request) {
         const container = document.getElementById(containerId);
         if (!container) return;
 
-        container.innerHTML = items.map(item => `
-            <div class="timeline-item">
-                <span class="timeline-year">${item.periodo}</span>
-                <h4 class="h6 fw-bold text-dark mb-1">${item.cargo}</h4>
-                <p class="small text-muted mb-0">${item.descripcion}</p>
-            </div>
-        `).join('');
+        container.innerHTML = items.map((item, indice) => {
+            const esActual = indice === 0;
+            const anio = (String(item.periodo || '').match(/\d{4}/) || [''])[0];
+            const puntos = String(item.descripcion || '')
+                .split('●')
+                .map(texto => texto.trim())
+                .filter(Boolean);
+
+            return `
+                <article class="timeline-item ${esActual ? 'is-current' : ''}">
+                    <span class="timeline-node" aria-hidden="true">${String(indice + 1).padStart(2, '0')}</span>
+                    <div class="timeline-card">
+                        <span class="timeline-watermark" aria-hidden="true">${escapeHtml(anio)}</span>
+                        <div class="timeline-meta">
+                            <span class="timeline-year">${escapeHtml(item.periodo)}</span>
+                            ${esActual ? '<span class="timeline-now"><span class="timeline-now-dot" aria-hidden="true"></span>En curso</span>' : ''}
+                        </div>
+                        <h4 class="timeline-role">${escapeHtml(item.cargo)}</h4>
+                        <ul class="timeline-points">
+                            ${puntos.map(punto => `<li>${escapeHtml(punto)}</li>`).join('')}
+                        </ul>
+                    </div>
+                </article>
+            `;
+        }).join('');
     }
 
     renderCards('projects-track', proyectosData);
@@ -699,6 +717,7 @@ public Nomina registrarNomina(NominaRequest request) {
         'view-quien-soy': 'bi-person-badge',
         'view-proyectos': 'bi-code-slash',
         'view-colaboraciones': 'bi-people',
+        'view-tecnologias': 'bi-stack',
         'view-trayectoria': 'bi-briefcase',
         'view-proyecto-vida': 'bi-compass',
         'view-contactame': 'bi-envelope'
@@ -750,7 +769,7 @@ public Nomina registrarNomina(NominaRequest request) {
         }
     }
 
-    setupHorizontalScroll('prev-timeline', 'next-timeline', 'timeline-track', 280);
+    setupHorizontalScroll('prev-timeline', 'next-timeline', 'timeline-track', 298);
 
 
     // FORMULARIO DE CONTACTO
