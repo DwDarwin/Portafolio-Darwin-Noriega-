@@ -79,6 +79,8 @@
                         data-title="- Mis proyectos">Mis proyectos</button>
                     <button type="button" class="subnav-item" data-target="view-colaboraciones"
                         data-title="- Colaboraciones">Colaboraciones</button>
+                    <button type="button" class="subnav-item" data-target="view-tecnologias"
+                        data-title="- Tecnologías">Tecnologías</button>
                     <button type="button" class="subnav-item" data-target="view-trayectoria"
                         data-title="- Mi trayectoria profesional">Mi trayectoria</button>
                     <button type="button" class="subnav-item" data-target="view-contactame"
@@ -101,28 +103,31 @@
                         <div class="quien-soy-bio">
                             <h2 class="section-heading mb-3">Hola, soy Darwin Noriega Martinez</h2>
                             <p class="section-text">
-                                Desarrollador de software enfocado en construir soluciones sólidas, estructuradas y
-                                funcionales.
-                                Me apasiona la arquitectura limpia, el desarrollo web, construccion de Backends y la
-                                mejora continua en cada proyecto que emprendo.
+                                Soy desarrollador de software apasionado por la ingeniería y la construcción de soluciones 
+                                tecnológicas. Me interesa diseñar sistemas sólidos, comprender su arquitectura y transformar 
+                                necesidades reales en aplicaciones funcionales, seguras y bien estructuradas.
+                            </p>
+                            <p class="section-text">
+                                Tengo especial interés en el desarrollo backend, la arquitectura de software y el diseño de 
+                                soluciones que prioricen la organización, la mantenibilidad y la escalabilidad. Disfruto 
+                                analizar problemas, tomar decisiones técnicas y construir sistemas cuya estructura facilite 
+                                su evolución y crecimiento.
                             </p>
                             <p class="section-text mb-0">
-                                Mi enfoque se centra en el desarrollo de backends claros, escalables y aplicando
-                                arquitecturas a la medida de las necesidades de cada proyecto,
-                                garantizando un software que resuelva problemas reales de manera eficiente.
+                                Considero que desarrollar buen software va más allá de escribir código: implica comprender el 
+                                problema, diseñar soluciones adecuadas y mantener un compromiso constante con la calidad y 
+                                el aprendizaje.
                             </p>
 
-                            <div class="quien-soy-stack mt-3">
-                                <span class="stack-label d-block small fw-semibold mb-2">Tecnologías</span>
-                                <div class="d-flex flex-wrap gap-1">                                    
-                                    <span class="tech-badge">Java</span>
-                                    <span class="tech-badge">Spring Boot</span>                                    
-                                    <span class="tech-badge">JavaScript</span>
-                                    <span class="tech-badge">HTML</span>
-                                    <span class="tech-badge">CSS</span>
-                                    <span class="tech-badge">PostgreSQL</span>                                    
-                                    <span class="tech-badge">Git / GitHub</span>
-                                </div>
+                            <div class="quien-soy-focus" aria-label="Enfoque de trabajo">
+                                <span class="focus-chip"><i class="bi bi-diagram-3" aria-hidden="true"></i>Arquitectura
+                                    de software</span>
+                                <span class="focus-chip"><i class="bi bi-hdd-stack" aria-hidden="true"></i>Desarrollo
+                                    backend</span>
+                                <span class="focus-chip"><i class="bi bi-shield-check" aria-hidden="true"></i>Buenas
+                                    prácticas</span>
+                                <span class="focus-chip"><i class="bi bi-arrow-repeat"
+                                        aria-hidden="true"></i>Aprendizaje continuo</span>
                             </div>
                         </div>
                     </div>
@@ -180,20 +185,176 @@
                     </div>
                 </div>
 
-                <!--Mi trayectoria profesional-->
-                <div id="view-trayectoria" class="content-section">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h2 class="section-heading m-0">Trayectoria Profesional</h2>
-                        <div class="carousel-controls d-flex gap-2">
-                            <button id="prev-timeline" class="btn btn-nav-custom" aria-label="Deslizar izquierda">
-                                <i class="bi bi-arrow-left"></i>
-                            </button>
-                            <button id="next-timeline" class="btn btn-nav-custom" aria-label="Deslizar derecha">
-                                <i class="bi bi-arrow-right"></i>
-                            </button>
+                <!--Tecnologías-->
+                <div id="view-tecnologias" class="content-section">
+                    <div class="section-header mb-3">
+                        <div class="section-title-wrap">
+                            <h2 class="section-heading m-0">Tecnologías que manejo</h2>
+                            <p class="section-kicker mb-0">Herramientas con las que construyo y mantengo software</p>
                         </div>
                     </div>
-                    <div id="timeline-track" class="timeline-wrapper">
+
+                    <div class="tech-showcase">
+                        <div class="tech-group">
+                            <div class="tech-group-head">
+                                <span class="tech-group-icon"><i class="bi bi-hdd-stack" aria-hidden="true"></i></span>
+                                <h3 class="tech-group-title">Backend y APIs</h3>
+                            </div>
+                            <div class="tech-list">
+                                <div class="tech-item">
+                                    <span class="tech-icon"><img
+                                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+                                            alt="" class="tech-logo" loading="lazy" width="26" height="26"></span>
+                                    <span class="tech-copy">
+                                        <span class="tech-name">Java</span>
+                                        <span class="tech-note">Lenguaje principal</span>
+                                    </span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-icon"><img
+                                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg"
+                                            alt="" class="tech-logo" loading="lazy" width="26" height="26"></span>
+                                    <span class="tech-copy">
+                                        <span class="tech-name">Spring Boot</span>
+                                        <span class="tech-note">Servicios y APIs REST</span>
+                                    </span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-icon"><img
+                                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jwt/jwt-original.svg"
+                                            alt="" class="tech-logo" loading="lazy" width="26" height="26"></span>
+                                    <span class="tech-copy">
+                                        <span class="tech-name">JWT</span>
+                                        <span class="tech-note">Autenticación y seguridad</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tech-group">
+                            <div class="tech-group-head">
+                                <span class="tech-group-icon"><i class="bi bi-database" aria-hidden="true"></i></span>
+                                <h3 class="tech-group-title">Bases de datos</h3>
+                            </div>
+                            <div class="tech-list">
+                                <div class="tech-item">
+                                    <span class="tech-icon"><img
+                                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg"
+                                            alt="" class="tech-logo" loading="lazy" width="26" height="26"></span>
+                                    <span class="tech-copy">
+                                        <span class="tech-name">PostgreSQL</span>
+                                        <span class="tech-note">Base de datos relacional</span>
+                                    </span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-icon"><img
+                                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg"
+                                            alt="" class="tech-logo" loading="lazy" width="26" height="26"></span>
+                                    <span class="tech-copy">
+                                        <span class="tech-name">MySQL</span>
+                                        <span class="tech-note">Persistencia de datos</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tech-group">
+                            <div class="tech-group-head">
+                                <span class="tech-group-icon"><i class="bi bi-window" aria-hidden="true"></i></span>
+                                <h3 class="tech-group-title">Frontend</h3>
+                            </div>
+                            <div class="tech-list">
+                                <div class="tech-item">
+                                    <span class="tech-icon"><img
+                                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+                                            alt="" class="tech-logo" loading="lazy" width="26" height="26"></span>
+                                    <span class="tech-copy">
+                                        <span class="tech-name">HTML</span>
+                                        <span class="tech-note">Estructura de interfaces</span>
+                                    </span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-icon"><img
+                                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
+                                            alt="" class="tech-logo" loading="lazy" width="26" height="26"></span>
+                                    <span class="tech-copy">
+                                        <span class="tech-name">CSS</span>
+                                        <span class="tech-note">Estilos y diseño responsive</span>
+                                    </span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-icon"><img
+                                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                                            alt="" class="tech-logo" loading="lazy" width="26" height="26"></span>
+                                    <span class="tech-copy">
+                                        <span class="tech-name">JavaScript</span>
+                                        <span class="tech-note">Interacción en el cliente</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tech-group">
+                            <div class="tech-group-head">
+                                <span class="tech-group-icon"><i class="bi bi-tools" aria-hidden="true"></i></span>
+                                <h3 class="tech-group-title">Herramientas</h3>
+                            </div>
+                            <div class="tech-list">
+                                <div class="tech-item">
+                                    <span class="tech-icon"><img
+                                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
+                                            alt="" class="tech-logo" loading="lazy" width="26" height="26"></span>
+                                    <span class="tech-copy">
+                                        <span class="tech-name">Git</span>
+                                        <span class="tech-note">Control de versiones</span>
+                                    </span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-icon"><img
+                                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                                            alt="" class="tech-logo" loading="lazy" width="26" height="26"></span>
+                                    <span class="tech-copy">
+                                        <span class="tech-name">GitHub</span>
+                                        <span class="tech-note">Repositorios y colaboración</span>
+                                    </span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-icon"><img
+                                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg"
+                                            alt="" class="tech-logo" loading="lazy" width="26" height="26"></span>
+                                    <span class="tech-copy">
+                                        <span class="tech-name">Swagger</span>
+                                        <span class="tech-note">Documentación de APIs</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Mi trayectoria profesional-->
+                <div id="view-trayectoria" class="content-section">
+                    <div class="section-header d-flex justify-content-between align-items-start gap-3 mb-3">
+                        <div class="section-title-wrap">
+                            <h2 class="section-heading m-0">Mi trayectoria profesional</h2>
+                            <p class="section-kicker mb-0">Etapas, responsabilidades y evolución</p>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="timeline-hint d-none d-lg-inline-flex">
+                                <i class="bi bi-arrow-left-right" aria-hidden="true"></i>Desliza
+                            </span>
+                            <div class="carousel-controls d-flex gap-2">
+                                <button id="prev-timeline" class="btn btn-nav-custom" aria-label="Deslizar izquierda">
+                                    <i class="bi bi-arrow-left"></i>
+                                </button>
+                                <button id="next-timeline" class="btn btn-nav-custom" aria-label="Deslizar derecha">
+                                    <i class="bi bi-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="timeline-track" class="timeline-wrapper" tabindex="0"
+                        aria-label="Línea de tiempo profesional">
                         <!-- Se llena dinámicamente desde script.js -->
                     </div>
                 </div>
