@@ -712,6 +712,44 @@ public Nomina registrarNomina(NominaRequest request) {
     const windowTitle = document.getElementById('window-title');
     const windowIcon = document.getElementById('window-icon');
     const viewport = document.getElementById('contenedor-5');
+    const subnav = document.querySelector('.subnav');
+    const subnavShell = document.querySelector('.subnav-shell');
+
+    function actualizarIndicadoresSubnav() {
+        if (!subnav || !subnavShell) return;
+
+        const desplazamientoMax = subnav.scrollWidth - subnav.clientWidth;
+        const esDesplazable = desplazamientoMax > 2;
+
+        subnavShell.classList.toggle('is-scrollable', esDesplazable);
+        subnavShell.classList.toggle('is-at-start', !esDesplazable || subnav.scrollLeft <= 2);
+        subnavShell.classList.toggle('is-at-end', !esDesplazable || subnav.scrollLeft >= desplazamientoMax - 2);
+    }
+
+    function centrarItemSubnav(item) {
+        if (!subnav || !item || subnav.scrollWidth <= subnav.clientWidth + 2) return;
+
+        const navRect = subnav.getBoundingClientRect();
+        const itemRect = item.getBoundingClientRect();
+        const delta = (itemRect.left + itemRect.width / 2) - (navRect.left + navRect.width / 2);
+
+        subnav.scrollTo({ left: subnav.scrollLeft + delta, behavior: 'smooth' });
+    }
+
+    if (subnav) {
+        subnav.addEventListener('scroll', actualizarIndicadoresSubnav, { passive: true });
+        window.addEventListener('resize', actualizarIndicadoresSubnav);
+        window.addEventListener('load', actualizarIndicadoresSubnav);
+        requestAnimationFrame(actualizarIndicadoresSubnav);
+    }
+
+    const subnavHint = document.querySelector('.subnav-scroll-hint');
+    if (subnav && subnavHint) {
+        subnavHint.addEventListener('click', () => {
+            const paso = Math.max(140, subnav.clientWidth * 0.75);
+            subnav.scrollBy({ left: paso, behavior: 'smooth' });
+        });
+    }
 
     const windowIcons = {
         'view-quien-soy': 'bi-person-badge',
@@ -751,6 +789,8 @@ public Nomina registrarNomina(NominaRequest request) {
     navItems.forEach(item => {
         item.addEventListener('click', () => {
             activarSeccion(item.dataset.target, item.dataset.title, true);
+            centrarItemSubnav(item);
+            actualizarIndicadoresSubnav();
         });
     });
 

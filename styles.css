@@ -67,6 +67,83 @@ body {
     border-radius: 10px;
 }
 
+.subnav-shell {
+    position: relative;
+    border-radius: 10px;
+}
+
+.subnav-shell::before,
+.subnav-shell::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 34px;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.subnav-shell::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--bg-subtle) 15%, rgba(221, 231, 243, 0));
+    border-radius: 10px 0 0 10px;
+}
+
+.subnav-shell::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--bg-subtle) 15%, rgba(221, 231, 243, 0));
+    border-radius: 0 10px 10px 0;
+}
+
+.subnav-shell.is-scrollable:not(.is-at-start)::before,
+.subnav-shell.is-scrollable:not(.is-at-end)::after {
+    opacity: 1;
+}
+
+.subnav-scroll-hint {
+    position: absolute;
+    top: 50%;
+    right: 0.45rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: var(--blue-primary);
+    font-size: 0.72rem;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-50%);
+    transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    box-shadow: 0 2px 6px rgba(29, 59, 88, 0.16);
+}
+
+.subnav-scroll-hint:hover {
+    background-color: var(--blue-primary);
+    color: #ffffff;
+}
+
+.subnav-scroll-hint:focus-visible {
+    outline: 2px solid var(--blue-secondary);
+    outline-offset: 2px;
+}
+
+.subnav-shell.is-scrollable:not(.is-at-end) .subnav-scroll-hint {
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+}
+
 .subnav {
     display: flex;
     align-items: center;
@@ -77,6 +154,9 @@ body {
     background-color: var(--bg-subtle);
     overflow-x: auto;
     scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
 }
 
 .subnav::-webkit-scrollbar {
@@ -85,6 +165,10 @@ body {
 
 .subnav-item {
     flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
     padding: 0.44rem 0.82rem;
     border: 1px solid transparent;
     border-radius: 7px;
@@ -95,6 +179,7 @@ body {
     line-height: 1.1;
     white-space: nowrap;
     cursor: pointer;
+    scroll-snap-align: center;
     transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -1921,6 +2006,18 @@ body {
         overflow-y: visible;
     }
 
+    .subnav {
+        gap: 0.3rem;
+        padding: 0.3rem;
+        scroll-snap-type: x mandatory;
+    }
+
+    .subnav-item {
+        min-height: 40px;
+        padding: 0.5rem 0.85rem;
+        font-size: 0.75rem;
+    }
+
     .vision-pillars {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -1951,15 +2048,13 @@ body {
     .subnav {
         gap: 0.2rem;
         padding: 0.25rem;
-        flex-wrap: wrap;
-        overflow-x: visible;
     }
 
     .subnav-item {
-        flex: 1 1 auto;
-        padding: 0.4rem 0.55rem;
-        font-size: 0.69rem;
-        text-align: center;
+        flex: 0 0 auto;
+        min-height: 38px;
+        padding: 0.46rem 0.7rem;
+        font-size: 0.72rem;
     }
 
     .author-name {
